@@ -163,29 +163,10 @@ def student_screen():
                         if encoding:
                             face_emb = encoding[0].tolist()
 
-                            # voice_emb = None
-                            # if audio_data:
-                            #     voice_emb = get_voice_embedding(audio_data.read())
-
-                            #new code start
                             voice_emb = None
-
                             if audio_data:
-                                audio_bytes = audio_data.getvalue()
+                                voice_emb = get_voice_embedding(audio_data.read())
 
-                                st.write("Audio bytes:", len(audio_bytes))
-
-                                voice_emb = get_voice_embedding(audio_bytes)
-
-                                if voice_emb is not None:
-                                    st.success("Voice embedding generated!")
-                                    st.write("Embedding dimensions:", len(voice_emb))
-                                else:
-                                    st.error("Voice embedding generation failed!")
-                            else:
-                                st.warning("No voice audio recorded!")
-
-                             #newcode end
      
                             response_data = create_student(new_name , face_embedding=face_emb , voice_embedding=voice_emb)
 
